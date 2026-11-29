@@ -8,3 +8,14 @@ export const signJWT = (obj) => {
     //store in database
     return token;
 };
+
+export const verifyJWT = (token)=>{
+  try {
+
+    return jwt.verify(token, process.env.JWT_SECRET);
+    
+  } catch (error) {
+    // console.log(error.message);
+    return error.message;
+  }
+};

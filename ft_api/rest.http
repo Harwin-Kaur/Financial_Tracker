@@ -3,6 +3,7 @@
 ###user
 ###Get user
 GET http://localhost:8000/api/v1/users
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJAYi5jb20iLCJpYXQiOjE3OTU5MTcyNTEsImV4cCI6MTc5NjAwMzY1MX0.HUe1RspxMsUMU7GdORuQf85Zcx6C1GpZ_2muvYylJB8
 
 
 ### Post new user

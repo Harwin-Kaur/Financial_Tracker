@@ -13,7 +13,16 @@ import { useUser, UserContext } from "../../context/userContext";
 
 
 export const Header = () => {
-    // const data = useUser();
+    
+  const {user, setUser} = useUser();
+  const handleOnLogOut = () => {
+      //On Logout click, delete 'accessJWT' token from the 'local storage'
+      localStorage.removeItem("accessJWT");
+
+      // reset user object form the state
+      setUser({});
+      //Redirect user to login page
+  }
    
     
   return (
@@ -23,11 +32,22 @@ export const Header = () => {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">
-            <Link className="nav-link" to="/signup"> <IoIosCreate /> Sign Up</Link>
-            <Link className="nav-link" to="/"> <TbLogin /> Login</Link>
-            <Link className="nav-link" to="/dashboard"> <AiFillDashboard /> Dashboard</Link>
+            {
+              user._id ? (
+                <>
+                <Link className="nav-link" to="/dashboard"> <AiFillDashboard /> Dashboard</Link>
             <Link className="nav-link" to="/transaction"> <BsBank /> Transaction</Link>
-            <Link className="nav-link" to="/"> <ImExit /> Logout</Link>
+            <Link onClick={handleOnLogOut} className="nav-link" to="/"> <ImExit /> Logout</Link>
+                </>
+              ) : (
+                <>
+                <Link className="nav-link" to="/signup"> <IoIosCreate /> Sign Up</Link>
+                <Link className="nav-link" to="/"> <TbLogin /> Login</Link>
+                </>
+              )
+            }
+            
+            
             
           </Nav>
         </Navbar.Collapse>
