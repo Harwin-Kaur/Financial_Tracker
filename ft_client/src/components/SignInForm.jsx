@@ -61,7 +61,7 @@ const handleOnSubmit = async (e) => {
     toast[status](message);
     if (status === "success") {
        setUser(user);
-  localStorage.setItem("accessJWT", accessJWT);
+    localStorage.setItem("accessJWT", accessJWT);
 }
     console.log(user, accessJWT);
    

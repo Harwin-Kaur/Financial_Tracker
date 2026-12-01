@@ -6,7 +6,7 @@ export const auth = async(req, res, next) =>{
     try {
 
        const {authorization} = req.headers;
-
+// 
        const result = verifyJWT(authorization);
 
         // - validate if token is validate

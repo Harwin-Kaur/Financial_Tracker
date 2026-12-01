@@ -104,7 +104,8 @@ router.get("/", auth, (req, res, next)=> {
 
       res.json({
       status: "success",
-      message: "Here is the user profile"
+      message: "Here is the user profile",
+       user: req.userInfo
    });
 
    }catch(error){

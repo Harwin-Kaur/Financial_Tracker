@@ -7,10 +7,24 @@ import Dashboard from "./pages/Dashboard";
 import Transaction from "./pages/Transaction";
 import DefaultLayout from './components/layout/DefaultLayout';
 import Auth from '../src/auth/Auth.jsx';
+import { useEffect } from 'react';
+import { autoLogin } from './utils/users.js';
+import { useUser } from './context/userContext.jsx';
+
 
 function App() {
+  
+  const {user, setUser} = useUser();
+  useEffect(() => {
+    !user?._id && updateUser();
+  }, [user?._id]);
 
-  toast("Show your message");
+  const updateUser = async() => {
+    const user = await autoLogin();
+    setUser(user);
+  }
+
+  // toast("Show your message");
 
   return (
     

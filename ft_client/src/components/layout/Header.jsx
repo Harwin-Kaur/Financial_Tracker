@@ -33,7 +33,7 @@ export const Header = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">
             {
-              user._id ? (
+              user?._id ? (
                 <>
                 <Link className="nav-link" to="/dashboard"> <AiFillDashboard /> Dashboard</Link>
             <Link className="nav-link" to="/transaction"> <BsBank /> Transaction</Link>
