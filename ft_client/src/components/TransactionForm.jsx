@@ -3,6 +3,9 @@ import useForm from '../hooks/useForm';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import CustomInput from './CustomInput';
+import {postNewTransaction} from '../../helper/axiosHelper';
+import { toast } from "react-toastify";
+
 
 export const initialState = {
   type: "",
@@ -15,10 +18,23 @@ const TransactionForm = () => {
 
   const { form, setForm, handleOnChange } = useForm(initialState);
 
-  const handleOnSubmit = e => {
+  const handleOnSubmit = async(e) => {
     e.preventDefault()
     console.log(form);
-  }
+
+  
+  const pending =  postNewTransaction(form);
+  toast.promise(pending, {
+    pending: "please wait..."
+  })
+
+  const { status, message } = await pending;
+  toast[status](message);
+  status === 'success' && setForm(initialState);
+
+  //TODO: call the function to fetch all transaction
+
+  };
 
   const fields = [
     {label: "Name",
@@ -71,6 +87,6 @@ const TransactionForm = () => {
         </div>
     </Form>
     </div>
-}
 
+}
 export default TransactionForm

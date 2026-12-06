@@ -16,8 +16,10 @@ console.log('JWT_SECRET loaded:', Boolean(process.env.JWT_SECRET));
 
 // API endpoints
 import userRouter from './routers/userRouter.js';
-app.use("/api/v1/users", userRouter);
+import TransactionRouter from './routers/TransactionRouter.js';
 
+app.use("/api/v1/users", userRouter);
+app.use("/api/v1/transactions", TransactionRouter);
 app.get("/", (req, res) => {
     res.json({message: "It's Live"});
 });

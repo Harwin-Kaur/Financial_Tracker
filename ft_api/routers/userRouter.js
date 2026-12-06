@@ -2,7 +2,6 @@ import express from 'express';
 import { insertUser} from '../models/user/UserModel.js';
 import { hashPassword} from '../utils/bcryptjs.js';
 import { getUserByEmail} from '../models/user/UserModel.js';
-
 import { comparePassword} from '../utils/bcryptjs.js';
 import { signJWT } from '../utils/jwt.js';
 import { auth } from '../Middlewares/authMiddleware.js';

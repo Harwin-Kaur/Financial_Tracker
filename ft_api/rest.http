@@ -25,3 +25,17 @@ Content-Type: application/json
     "email": "b@b.com",
     "password": "102"
 }
+
+### Transactions: all private routers
+
+### POST new Transaction
+POST http://localhost:8000/api/v1/transactions
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJAYi5jb20iLCJpYXQiOjE3OTY1NDA4MDYsImV4cCI6MTc5NjYyNzIwNn0.vvhRSa8M2KvuxpJOcMinQHu7l_9_o_VMAEbuIYDWpIM
+
+{
+"type": "income",
+  "title": "Salary",
+  "amount": "55",
+  "tdate": "2026-4-12"
+}

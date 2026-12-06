@@ -63,3 +63,19 @@ export const getUser = () => {
     };
    return apiProcessor(obj);
 }
+
+//transaction api call
+
+export const postNewTransaction = (data) => {
+
+    const obj = {
+        method: 'post',
+        url: rootApiEp +'/transactions',
+        data,
+        headers: {
+            Authorization: getAccessJWT(),
+        },
+    };
+   return apiProcessor(obj);
+}
+
