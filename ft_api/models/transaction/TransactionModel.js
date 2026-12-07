@@ -5,3 +5,11 @@ import TransactionSchema from './TransactionSchema.js';
 export const insertTransaction = obj=> {
     return TransactionSchema(obj).save();
 }
+
+export const getTransactions = (userId) => {
+    if(!userId){
+        throw new Error("UserId is required");
+    }
+    return TransactionSchema.find({userId});
+}
+

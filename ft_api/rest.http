@@ -39,3 +39,8 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJAYi5jb20iLCJp
   "amount": "55",
   "tdate": "2026-4-12"
 }
+
+### Get all transactions for specific user
+
+GET http://localhost:8000/api/v1/transactions
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJAYi5jb20iLCJpYXQiOjE3OTY1OTQ0MTYsImV4cCI6MTc5NjY4MDgxNn0.m6KzxeeB6bsCvqmNgP0FpeEGNYYMHs4ghBf4rPC24O8
