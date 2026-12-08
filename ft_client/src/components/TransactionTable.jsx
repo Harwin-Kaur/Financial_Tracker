@@ -7,6 +7,7 @@ const TransactionTable = () => {
       <thead>
         <tr>
           <th>#</th>
+          <th>Date</th>
           <th>Title</th>
           <th>Out</th>
           <th>In</th>
@@ -15,30 +16,31 @@ const TransactionTable = () => {
       <tbody>
         <tr>
           <td>1</td>
-          <td>Income</td>
-          <td>Otto</td>
-          <td>@mdo</td>
+          <td>20-3-2024</td>
+          <td>Salary</td>
+          <td></td>
+          <td>$3456</td>
         </tr>
 
         <tr>
           <td>2</td>
+          <td>20-3-2024</td>
           <td>Shopping</td>
-          <td>Otto</td>
-          <td>@mdo</td>
+          <td>$ -345</td>
+          <td></td>
         </tr>
         
         <tr>
           <td>3</td>
           <td>Found on the street</td>
-          <td>Otto</td>
-          <td>@mdo</td>
+          <td></td>
+          <td>$300</td>
         </tr>
 
-        <tr>
-          <td>Total Balance</td>
-          <td>Salary</td>
-          <td></td>
-          <td>$3339</td>
+        <tr className = "fw-bold text-end">
+          <td colSpan={3}>Total Balance</td>
+          
+          <td colSpan={2}>$3339</td>
         </tr>
       </tbody>
     </Table>
