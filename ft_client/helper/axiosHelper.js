@@ -77,5 +77,21 @@ export const postNewTransaction = (data) => {
         },
     };
    return apiProcessor(obj);
-}
+};
+
+//fetch transaction for specific user
+
+export const fetchTransactions = () => {
+
+    const obj = {
+        method: 'get',
+        url: rootApiEp +'/transactions',
+        
+        headers: {
+            Authorization: getAccessJWT(),
+        },
+    };
+   return apiProcessor(obj);
+};
+
 
