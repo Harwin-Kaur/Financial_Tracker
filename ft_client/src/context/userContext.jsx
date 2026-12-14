@@ -7,6 +7,9 @@ export const UserProvider = ({ children }) => {
 
      const [user, setUser] = useState({});
      const [transactions, setTransaction] = useState([]);
+     const [show, setShow] = useState(false);
+
+     const toggleModal = (value) => setShow(value);
 
      const getTransactions = async() => {
           // call axios helper to call api
@@ -21,7 +24,7 @@ export const UserProvider = ({ children }) => {
 
 return (
      //    <UserContext.Provider value={{ name: "Harwin", add: "Launceston"}}>
-      <UserContext.Provider value={{ user, setUser, transactions , getTransactions}}>
+      <UserContext.Provider value={{ user, setUser, transactions , getTransactions, toggleModal, show}}>
         {children}
         </UserContext.Provider>
   );

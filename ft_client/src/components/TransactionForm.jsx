@@ -5,7 +5,7 @@ import Button from 'react-bootstrap/Button';
 import CustomInput from './CustomInput';
 import {postNewTransaction} from '../../helper/axiosHelper';
 import { toast } from "react-toastify";
-
+import { useUser } from '../context/userContext';
 
 export const initialState = {
   type: "",
@@ -17,6 +17,7 @@ export const initialState = {
 const TransactionForm = () => {
 
   const { form, setForm, handleOnChange } = useForm(initialState);
+  const { getTransactions, toggleModal } = useUser();
 
   const handleOnSubmit = async(e) => {
     e.preventDefault()
@@ -30,7 +31,13 @@ const TransactionForm = () => {
 
   const { status, message } = await pending;
   toast[status](message);
-  status === 'success' && setForm(initialState);
+  if (status === 'success') { 
+    setForm(initialState);
+    getTransactions(); 
+
+    //close the modal
+    toggleModal(false);
+  }
 
   //TODO: call the function to fetch all transaction
 
